@@ -35,6 +35,11 @@ function hello_elementor_child_scripts_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'hello_elementor_child_scripts_styles', 20 );
 
+/** PLUGIN: WP Forms: Add messages to admin menu */
+/*add_action('admin_menu', function () {
+    add_menu_page('Mensajes', 'Mensajes', 'manage_options', '/admin.php?page=wpforms-entries', '', 'dashicons-email', 3);
+});*/
+
 /** Add logo to admin page */
 function admin_login_logo() {
 	echo '
