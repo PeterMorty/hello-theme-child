@@ -35,11 +35,6 @@ function hello_elementor_child_scripts_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'hello_elementor_child_scripts_styles', 20 );
 
-/** PLUGIN: WP Forms: Add messages to admin menu */
-/*add_action('admin_menu', function () {
-    add_menu_page('Mensajes', 'Mensajes', 'manage_options', '/admin.php?page=wpforms-entries', '', 'dashicons-email', 3);
-});*/
-
 /** Add logo to admin page */
 function admin_login_logo() {
 	echo '
@@ -120,3 +115,22 @@ function disable_comments_dashboard() {
     remove_meta_box('dashboard_recent_comments', 'dashboard', 'normal');
 }
 add_action('admin_init', 'disable_comments_dashboard');
+
+/** WOO: Customize ordering by price */
+add_filter('woocommerce_get_catalog_ordering_args', function ($args) {
+    $orderby_value = isset($_GET['orderby']) ? wc_clean($_GET['orderby']) : apply_filters('woocommerce_default_catalog_orderby', get_option('woocommerce_default_catalog_orderby'));
+
+    if ('price' == $orderby_value) {
+        $args['orderby'] = 'meta_value_num';
+        $args['order'] = 'ASC';
+        $args['meta_key'] = '_price';
+    }
+
+    if ('price-desc' == $orderby_value) {
+        $args['orderby'] = 'meta_value_num';
+        $args['order'] = 'DESC';
+        $args['meta_key'] = '_price';
+    }
+
+    return $args;
+});
